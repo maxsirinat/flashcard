@@ -66,7 +66,7 @@ function markKnown(){if(current===null)return;saved[current]=true;persist();know
 function markMissed(){if(current===null)return;misses++;let id=current;if(queue.length===0)queue.push(id);else{let insertAt=Math.floor(Math.random()*(queue.length+1));queue.splice(insertAt,0,id)}showNext()}
 $('flashcard').addEventListener('click',flip);$('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
 $('knowBtn').onclick=markKnown;$('missBtn').onclick=markMissed;
-$('restartBtn').onclick=()=>startCategory();$('emptyRestart').onclick=()=>startCategory();
+function restartCurrentCategory(){filtered().forEach(card=>{delete saved[card.id]});persist();startCategory();updateStats()}\n$('restartBtn').onclick=restartCurrentCategory;$('emptyRestart').onclick=restartCurrentCategory;
 $('resetBtn').onclick=()=>{if(confirm('ต้องการรีเซ็ตความคืบหน้าคำศัพท์ทั้งหมดหรือไม่?')){saved={};persist();startCategory();updateStats()}};
 renderFilters();startCategory();
 </script>

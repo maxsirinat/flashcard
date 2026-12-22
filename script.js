@@ -8,21 +8,21 @@ const cards = [
 ];
 const STORAGE_KEY='awl-style-flashcards-progress-v2';
 let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}catch(error){}
-let activeCategory='All',queue=[],currentId=null,sessionTotal=0,sessionKnown=0;
+let activeCategory='ทั่วไป',queue=[],currentId=null,sessionTotal=0,sessionKnown=0;
 const $=id=>document.getElementById(id);
-const categoryNames=['All',...new Set(cards.map(card=>card[2]))];
-const categoryLabels={'All':'คำศัพท์ทั้งหมด','Film vocabulary':'Film vocabulary','Freedom & conflict':'Freedom & conflict','Space & action':'Space & action','General vocabulary':'General vocabulary','Phrasal verbs':'Phrasal verbs','Idioms':'Idioms'};
+const categoryNames=['ทั่วไป','Phrasal verbs','Idioms'];
+const categoryLabels={'ทั่วไป':'คำศัพท์ทั่วไป','Phrasal verbs':'Phrasal verbs','Idioms':'Idioms'};
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}
-function listForCategory(){return cards.map((card,id)=>({id,word:card[0],meaning:card[1],category:card[2]})).filter(card=>activeCategory==='All'||card.category===activeCategory)}
+function listForCategory(){return cards.map((card,id)=>({id,word:card[0],meaning:card[1],category:card[2]})).filter(card=>activeCategory==='ทั่วไป'?(card.category!=='Phrasal verbs'&&card.category!=='Idioms'):card.category===activeCategory)}
 function shuffle(list){const result=[...list];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
 function showScreen(screen){['homeScreen','studyScreen','completeScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==screen))}
 function renderCategories(){
  $('categoryGrid').innerHTML='';
  categoryNames.forEach((name,index)=>{
-  const count=name==='All'?cards.length:cards.filter(card=>card[2]===name).length;
+  const count=name==='ทั่วไป'?cards.filter(card=>card[2]!=='Phrasal verbs'&&card[2]!=='Idioms').length:cards.filter(card=>card[2]===name).length;
   const button=document.createElement('button');
   button.type='button';button.className='set-card'+(index===0?' featured':'');
-  const label=name==='All'?'All vocabulary':name;
+  const label=name==='ทั่วไป'?'คำศัพท์ทั่วไป':name;
   button.innerHTML='<span class="set-number">SET '+String(index+1).padStart(2,'0')+'</span><div class="set-name"></div><div class="set-meta">'+count+' WORDS</div><span class="set-arrow">↗</span>';
   button.querySelector('.set-name').textContent=label;
   button.addEventListener('click',()=>startCategory(name));

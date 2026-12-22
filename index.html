@@ -1,73 +1,70 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WordLoop — English Flashcards</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap');
-:root{--blue:#2878d0;--navy:#17365d;--sky:#eaf4ff;--ink:#18324d;--muted:#71839a;--line:#e5edf6;--orange:#ffb45e;--green:#1eaa78}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 5%,#fff3df 0,transparent 24%),radial-gradient(circle at 95% 15%,#e2f1ff 0,transparent 28%),#f5f8fc;color:var(--ink);font-family:'DM Sans','Prompt',sans-serif}
-button{font:inherit;cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:26px 24px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:-.6px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#398de4,#1759ad);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 18px #2878d044}.topnote{font-size:13px;color:var(--muted);background:#fff;padding:9px 14px;border:1px solid var(--line);border-radius:30px}
-.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:800}.hero h1{font-family:'Prompt',sans-serif;font-size:clamp(29px,5vw,43px);line-height:1.2;margin:8px 0;color:var(--navy);letter-spacing:-1px}.hero p{margin:0;color:var(--muted);font-size:15px}.hero-art{font-size:62px;filter:drop-shadow(0 8px 8px #17365d18);transform:rotate(7deg)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 5px 18px #17365d08}.stat-label{font-size:12px;color:var(--muted);font-weight:600}.stat-value{font-size:25px;font-weight:800;color:var(--navy);margin-top:3px}.stat-value small{font-size:13px;color:var(--muted);font-weight:600}
-.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:20px;box-shadow:0 7px 25px #17365d08}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.panel-head h2{font-size:15px;margin:0;color:var(--navy)}.count{font-size:12px;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:8px 13px;border-radius:30px;background:#f3f6fa;color:#61738a;font-size:12px;font-weight:700;border:1px solid transparent;transition:.2s}.chip.active{background:#e7f2ff;color:#1765b4;border-color:#cce3ff}.chip:hover{transform:translateY(-1px)}
-.study{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:20px;align-items:stretch}.study-main{min-width:0}.card-wrap{perspective:1200px;max-width:720px;margin:0 auto}.flashcard{height:345px;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1);cursor:pointer}.flashcard.flipped{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;overflow:hidden}.front{background:linear-gradient(135deg,#246fca,#398fe5);color:#fff;box-shadow:0 18px 35px #2878d02b}.front:before,.front:after{content:"";position:absolute;border:1px solid #ffffff30;border-radius:50%;width:240px;height:240px;right:-85px;top:-100px}.front:after{width:170px;height:170px;right:auto;top:auto;left:-65px;bottom:-80px}.back{background:#fff;border:2px solid #d9eaff;transform:rotateY(180deg);box-shadow:0 18px 35px #17365d12}.card-tag{position:absolute;top:22px;left:24px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;opacity:.8}.card-number{position:absolute;top:22px;right:24px;font-size:12px;opacity:.75}.word{font-size:clamp(30px,5vw,48px);font-weight:800;line-height:1.15;letter-spacing:-1px;max-width:100%;overflow-wrap:anywhere}.translation{font-family:'Prompt',sans-serif;font-size:clamp(23px,4vw,34px);font-weight:600;color:var(--navy);line-height:1.4}.hint{font-size:13px;margin-top:20px;opacity:.8}.tap{font-size:12px;color:#8aa0b8;margin-top:18px}.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px auto 0;max-width:720px}.action{border-radius:15px;padding:15px 18px;font-weight:800;display:flex;justify-content:center;align-items:center;gap:9px;transition:.2s}.action:hover{transform:translateY(-2px)}.miss{background:#fff1ed;color:#d65d43;border:1px solid #ffddd4}.know{background:#e8f8f1;color:#13845d;border:1px solid #c9efdf}.action span{font-size:19px}.side{background:#fff;border:1px solid var(--line);border-radius:22px;padding:19px;height:fit-content}.side h3{font-size:14px;margin:0 0 14px;color:var(--navy)}.progress-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.track{height:9px;background:#edf2f7;border-radius:10px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#27b887,#73d6ae);border-radius:10px;transition:width .3s}.side-note{font-size:12px;line-height:1.7;color:var(--muted);margin:15px 0}.side-btn{width:100%;padding:11px;border-radius:12px;background:#f0f6fd;color:#246dbb;font-size:12px;font-weight:800;margin-top:8px}.side-btn:hover{background:#e2efff}.empty{display:none;text-align:center;padding:45px 20px;background:#fff;border:1px solid var(--line);border-radius:25px}.empty .emoji{font-size:48px}.empty h2{font-family:'Prompt';color:var(--navy)}.empty p{color:var(--muted);font-size:14px}.footer{text-align:center;color:#9aabba;font-size:11px;margin-top:35px}
-@media(max-width:760px){.shell{padding:18px 15px 40px}.hero{align-items:center}.hero-art{font-size:45px}.study{grid-template-columns:1fr}.side{order:2}.flashcard{height:310px}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:21px}.topnote{display:none}}
-@media(max-width:420px){.flashcard{height:285px}.face{padding:22px}.card-actions{gap:8px}.action{padding:13px 8px;font-size:13px}.hero p{font-size:13px}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ed">
+<title>Vocabulary Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="shell">
-<header class="top"><div class="brand"><div class="logo">W</div><span>WordLoop</span></div><div class="topnote">✦ Learn • Remember • Repeat</div></header>
-<section class="hero"><div><div class="eyebrow">YOUR VOCABULARY SPACE</div><h1>จำคำศัพท์ให้ขึ้นใจ<br>ทีละใบ ทีละคำ</h1><p>ฝึกจำคำศัพท์ภาษาอังกฤษ ด้วยระบบวนทบทวนคำที่ยังจำไม่ได้</p></div><div class="hero-art">📚</div></section>
-<section class="stats">
-<div class="stat"><div class="stat-label">คำศัพท์ทั้งหมด</div><div class="stat-value" id="total">0</div></div>
-<div class="stat"><div class="stat-label">จำได้แล้ว</div><div class="stat-value" id="known">0</div></div>
-<div class="stat"><div class="stat-label">ความคืบหน้า</div><div class="stat-value" id="percent">0<small>%</small></div></div>
+<div class="page-shell">
+<header class="topbar">
+  <a class="brand" href="#" id="homeLink"><span class="brand-mark">V</span><span>VOCAB<span class="brand-light">ULARY</span></span></a>
+  <span class="top-label">PERSONAL STUDY SPACE</span>
+</header>
+
+<main>
+<section class="screen home-screen" id="homeScreen">
+  <div class="intro">
+    <p class="eyebrow">ENGLISH VOCABULARY PRACTICE</p>
+    <h1>Build your vocabulary.<br><span>One card at a time.</span></h1>
+    <p class="intro-copy">เลือกชุดคำศัพท์ที่ต้องการฝึก แล้วเริ่มทบทวนได้เลย</p>
+  </div>
+  <div class="section-heading"><div><p class="eyebrow">YOUR WORD LISTS</p><h2>เลือกชุดคำศัพท์</h2></div><span class="total-pill" id="allWordsCount">87 WORDS</span></div>
+  <div class="set-grid" id="categoryGrid"></div>
+  <div class="home-footer"><span class="footer-dot"></span> ฝึกทีละคำ ทบทวนซ้ำจนจำได้</div>
 </section>
-<section class="panel"><div class="panel-head"><h2>เลือกหมวดหมู่</h2><span class="count" id="categoryCount">ทั้งหมด</span></div><div class="filters" id="filters"></div></section>
-<section class="study" id="studyArea">
-<div class="study-main">
-<div class="card-wrap"><div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="พลิกแฟลชการ์ด">
-<div class="face front"><div class="card-tag" id="frontCategory">VOCABULARY</div><div class="card-number" id="cardNumber">01</div><div class="word" id="frontWord">Documentary</div><div class="hint">แตะการ์ดเพื่อดูคำแปล</div></div>
-<div class="face back"><div class="card-tag" style="color:#7b91aa">MEANING</div><div class="translation" id="backMeaning">ภาพยนตร์สารคดี</div><div class="tap">แตะอีกครั้งเพื่อกลับด้าน</div></div>
-</div></div>
-<div class="card-actions"><button class="action miss" id="missBtn"><span>×</span> จำไม่ได้</button><button class="action know" id="knowBtn"><span>✓</span> จำได้</button></div>
-</div>
-<aside class="side"><h3>ความคืบหน้าของคุณ</h3><div class="progress-row"><span>จำได้แล้ว</span><strong id="progressText">0 / 0</strong></div><div class="track"><div class="fill" id="progressFill"></div></div><p class="side-note">✨ เมื่อกด “จำได้” การ์ดจะถูกนำออกจากรอบนี้ ส่วนคำที่กด “จำไม่ได้” จะกลับมาให้ทบทวนอีกครั้งในลำดับสุ่ม</p><button class="side-btn" id="restartBtn">↻ เริ่มทบทวนหมวดนี้ใหม่</button><button class="side-btn" id="resetBtn">รีเซ็ตความคืบหน้าทั้งหมด</button></aside>
+
+<section class="screen study-screen hidden" id="studyScreen">
+  <div class="study-header">
+    <button class="back-button" id="backButton" type="button"><span>←</span> กลับไปเลือกชุด</button>
+    <div class="study-heading"><p class="eyebrow">NOW STUDYING</p><h2 id="activeCategory">All vocabulary</h2></div>
+    <div class="session-count"><strong id="remainingCount">0</strong><span>คำที่เหลือ</span></div>
+  </div>
+  <div class="progress-area">
+    <div class="progress-meta"><span>YOUR PROGRESS</span><strong id="progressLabel">0 / 0</strong></div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+  <div class="flashcard-area">
+    <div class="card-instruction">TAP THE CARD TO FLIP</div>
+    <button class="flashcard" id="flashcard" type="button" aria-label="พลิกแฟลชการ์ด">
+      <span class="card-topline"><span>VOCABULARY</span><span id="cardIndex">01</span></span>
+      <span class="card-content">
+        <span class="word-label">ENGLISH WORD</span>
+        <span class="word" id="frontWord">Documentary</span>
+        <span class="flip-hint" id="flipHint">แตะเพื่อดูความหมาย</span>
+      </span>
+      <span class="card-bottomline"><span class="card-dot"></span><span id="cardCategory">FILM VOCABULARY</span></span>
+    </button>
+    <div class="answer-actions">
+      <button class="answer-button unknown" id="missBtn" type="button"><span class="answer-icon">×</span><span><strong>จำไม่ได้</strong><small>ทบทวนอีกครั้ง</small></span></button>
+      <button class="answer-button known" id="knowBtn" type="button"><span class="answer-icon">✓</span><span><strong>จำได้</strong><small>ผ่านคำนี้แล้ว</small></span></button>
+    </div>
+  </div>
+  <p class="study-note">คำที่จำไม่ได้จะกลับมาอีกครั้งในรอบนี้ ส่วนคำที่จำได้จะถูกนำออกจากชุดทบทวน</p>
 </section>
-<section class="empty" id="emptyState"><div class="emoji">🎉</div><h2>เก่งมาก! ครบทุกคำแล้ว</h2><p>คุณทบทวนคำศัพท์ในหมวดนี้ครบแล้ว ลองเริ่มใหม่เพื่อฝึกให้แม่นยำยิ่งขึ้น</p><button class="side-btn" id="emptyRestart" style="max-width:230px">↻ เริ่มทบทวนอีกครั้ง</button></section>
-<div class="footer">WORDLOOP • A LITTLE PRACTICE EVERY DAY MAKES A BIG DIFFERENCE</div>
+
+<section class="screen complete-screen hidden" id="completeScreen">
+  <div class="complete-mark">✓</div><p class="eyebrow">SESSION COMPLETE</p><h2>เยี่ยมมาก! ทบทวนครบแล้ว</h2><p id="completeMessage">คุณทบทวนคำศัพท์ในชุดนี้ครบทุกคำแล้ว</p>
+  <div class="complete-actions"><button class="primary-button" id="restartButton" type="button">เริ่มชุดนี้ใหม่อีกครั้ง</button><button class="secondary-button" id="homeButton" type="button">กลับหน้าเลือกชุด</button></div>
+</section>
+</main>
+<footer class="site-footer">VOCABULARY FLASHCARDS <span>•</span> LEARN AT YOUR OWN PACE</footer>
 </div>
-<script>
-const cards = [
-["Documentary","ภาพยนตร์สารคดี","Film vocabulary"],["Science fiction","นิยาย/ภาพยนตร์วิทยาศาสตร์","Film vocabulary"],["Romantic comedy","ภาพยนตร์รักโรแมนติกคอมเมดี้","Film vocabulary"],["Horror","ภาพยนตร์สยองขวัญ","Film vocabulary"],["Psychological thriller","ภาพยนตร์ระทึกขวัญเชิงจิตวิทยา","Film vocabulary"],["Animation","ภาพยนตร์แอนิเมชัน","Film vocabulary"],["Historical drama","ภาพยนตร์ดราม่าอิงประวัติศาสตร์","Film vocabulary"],["Action","ภาพยนตร์แอ็กชัน","Film vocabulary"],["Fantasy","ภาพยนตร์แฟนตาซี","Film vocabulary"],["Mystery","เรื่องลึกลับ","Film vocabulary"],["Soundtrack","เพลงประกอบ","Film vocabulary"],["Cinematography","ศิลปะการถ่ายภาพยนตร์","Film vocabulary"],["Screenplay","บทภาพยนตร์","Film vocabulary"],["Special effects","เทคนิคพิเศษ","Film vocabulary"],["Protagonist","ตัวเอก","Film vocabulary"],["Antagonist","ตัวร้าย / ฝ่ายตรงข้าม","Film vocabulary"],["Plot","โครงเรื่อง","Film vocabulary"],["Setting","ฉาก / สถานที่และเวลา","Film vocabulary"],["Costume design","การออกแบบเครื่องแต่งกาย","Film vocabulary"],["Supporting character","ตัวละครสมทบ","Film vocabulary"],["Blockbuster","ภาพยนตร์ที่ประสบความสำเร็จอย่างสูง","Film vocabulary"],["Box office hit","ภาพยนตร์ที่ทำรายได้สูง","Film vocabulary"],["Cast","นักแสดง","Film vocabulary"],["Gripping","น่าติดตาม","Film vocabulary"],["Dull","น่าเบื่อ","Film vocabulary"],["Play","ละครเวที","Film vocabulary"],["Trilogy","ไตรภาค","Film vocabulary"],
-["Freedom","อิสรภาพ","Freedom & conflict"],["Autonomy","อิสรภาพในการปกครองตนเอง","Freedom & conflict"],["Emancipation","การปลดปล่อย","Freedom & conflict"],["Liberation","การปลดปล่อย","Freedom & conflict"],["Supervisor","ผู้ควบคุมดูแล","Freedom & conflict"],["Supervise","ควบคุมดูแล","Freedom & conflict"],["Invasion","การรุกราน","Freedom & conflict"],["Intrusion","การบุกรุก","Freedom & conflict"],["Incursion","การบุกรุก","Freedom & conflict"],["Entrenchment","การตั้งมั่น","Freedom & conflict"],["Transgression","การละเมิด","Freedom & conflict"],["Invading","กำลังรุกราน","Freedom & conflict"],["Wipe out","ทำลายล้าง","Freedom & conflict"],
-["Universe","จักรวาล","Space & action"],["Mission","ภารกิจ","Space & action"],["Objective","วัตถุประสงค์","Space & action"],["Purpose","จุดประสงค์","Space & action"],["Target","เป้าหมาย","Space & action"],["Goal","เป้าหมาย","Space & action"],["Task","งานที่ได้รับมอบหมาย","Space & action"],["Quest","การแสวงหา","Space & action"],["Blown up","ถูกระเบิด","Space & action"],["Explode","ระเบิด","Space & action"],["Erupt","ปะทุ","Space & action"],["Explosion","การระเบิด","Space & action"],["Industrial","เกี่ยวกับอุตสาหกรรม","Space & action"],["Entire","ทั้งหมด","Space & action"],["Planets","ดาวเคราะห์","Space & action"],["Zap","ยิงด้วยพลังงาน","Space & action"],["Shoot","ยิง","Space & action"],["Ray gun","ปืนเลเซอร์","Space & action"],["Firework","ดอกไม้ไฟ","Space & action"],["Sword","ดาบ","Space & action"],["Spaceships","ยานอวกาศ","Space & action"],["Creature","สิ่งมีชีวิต","Space & action"],
-["Childhood","วัยเด็ก","General vocabulary"],["Pretending","การแสร้งทำ","General vocabulary"],["Encouragement","การให้กำลังใจ","General vocabulary"],["Support","การสนับสนุน","General vocabulary"],["Light","เบา","General vocabulary"],["Massive","มหึมา","General vocabulary"],["Huge","ใหญ่โต","General vocabulary"],["Imagination","จินตนาการ","General vocabulary"],["Emotion","อารมณ์","General vocabulary"],["Look back","มองย้อนกลับไป","General vocabulary"],["Reflect","ไตร่ตรอง","General vocabulary"],["Despite","ทั้ง ๆ ที่","General vocabulary"],["Acronyms","คำย่อ","General vocabulary"],["Hospitality","การต้อนรับ","General vocabulary"],
-["Bring in","นำเข้ามา","Phrasal verbs"],["Stay in","อยู่บ้าน","Phrasal verbs"],["Turn in","ส่งงาน / เข้านอน","Phrasal verbs"],["Take in","รับเข้า / ทำความเข้าใจ","Phrasal verbs"],["Give in","ยอมแพ้","Phrasal verbs"],["Pull in","ดึงเข้ามา","Phrasal verbs"],["Cut in","พูดแทรก","Phrasal verbs"],
-["Have a whale of a time","สนุกมาก","Idioms"],["Pay an arm and a leg","จ่ายแพงมาก","Idioms"],["Take the world by storm","ได้รับความนิยมอย่างรวดเร็ว","Idioms"],["Go Dutch","ต่างคนต่างจ่าย","Idioms"]
-];
-const KEY='wordloop-progress-v1';
-let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let category='All';let queue=[];let current=null;let misses=0;let knownSession=new Set();
-const $=id=>document.getElementById(id);
-const categories=['All',...new Set(cards.map(c=>c[2]))];
-function filtered(){return cards.map((c,i)=>({...{word:c[0],meaning:c[1],cat:c[2],id:i}})).filter(c=>category==='All'||c.cat===category)}
-function isKnown(id){return !!saved[id]}
-function persist(){localStorage.setItem(KEY,JSON.stringify(saved))}
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function updateStats(){let total=cards.length,known=cards.filter((c,i)=>isKnown(i)).length; $('total').textContent=total;$('known').textContent=known;$('percent').innerHTML=Math.round(known/total*100)+'<small>%</small>';let list=filtered(),done=list.filter(c=>isKnown(c.id)).length;$('progressText').textContent=done+' / '+list.length;$('progressFill').style.width=(list.length?done/list.length*100:0)+'%';$('categoryCount').textContent=list.length+' คำ'}
-function renderFilters(){ $('filters').innerHTML='';categories.forEach(cat=>{let b=document.createElement('button');b.className='chip'+(category===cat?' active':'');b.textContent=cat==='All'?'ทั้งหมด':cat;b.onclick=()=>{category=cat;startCategory();renderFilters()};$('filters').appendChild(b)})}
-function startCategory(){let list=filtered().filter(c=>!isKnown(c.id));queue=shuffle(list.map(c=>c.id));misses=0;knownSession.clear();showNext();updateStats()}
-function showNext(){if(!queue.length){current=null;$('studyArea').style.display='none';$('emptyState').style.display='block';updateStats();return}$('studyArea').style.display='grid';$('emptyState').style.display='none';current=queue.shift();let c=cards[current];$('flashcard').classList.remove('flipped');$('frontWord').textContent=c[0];$('backMeaning').textContent=c[1];$('frontCategory').textContent=c[2];$('cardNumber').textContent=String(cards.length-queue.length).padStart(2,'0');$('missBtn').disabled=false;$('knowBtn').disabled=false}
-function flip(){if(current!==null)$('flashcard').classList.toggle('flipped')}
-function markKnown(){if(current===null)return;saved[current]=true;persist();knownSession.add(current);updateStats();showNext()}
-function markMissed(){if(current===null)return;misses++;let id=current;if(queue.length===0)queue.push(id);else{let insertAt=Math.floor(Math.random()*(queue.length+1));queue.splice(insertAt,0,id)}showNext()}
-$('flashcard').addEventListener('click',flip);$('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
-$('knowBtn').onclick=markKnown;$('missBtn').onclick=markMissed;
-function restartCurrentCategory(){filtered().forEach(card=>{delete saved[card.id]});persist();startCategory();updateStats()}\n$('restartBtn').onclick=restartCurrentCategory;$('emptyRestart').onclick=restartCurrentCategory;
-$('resetBtn').onclick=()=>{if(confirm('ต้องการรีเซ็ตความคืบหน้าคำศัพท์ทั้งหมดหรือไม่?')){saved={};persist();startCategory();updateStats()}};
-renderFilters();startCategory();
-</script>
-</body></html>
+<script src="script.js"></script>
+</body>
+</html>
